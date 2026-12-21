@@ -1,0 +1,20 @@
+Consumer Price Index for All Urban Consumers: Food at Home in U.S. City Average
+CUUR0000SAF11
+Not Seasonally Adjusted 
+
+GET ECONOMIC SERIES
+documentation: https://fred.stlouisfed.org/docs/api/fred/series.html
+API key: '70da3ebf45f3904117b34c5147b93443'
+lecn99@hotmail.com
+Persyy198!
+
+Endpoint: https://api.stlouisfed.org/fred/series
+
+ex. https://api.stlouisfed.org/fred/series?series_id=GNPCA&api_key=abcdefghijklmnopqrstuvwxyz123456&file_type=json
+
+GET request parameters:
+api_key
+file_type: 
+series_id
+realtime_start: YYYY-MM-DD formatted string, optional
+realtime_end: YYYY-MM-DD formatted string, optional
