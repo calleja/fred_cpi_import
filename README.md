@@ -23,3 +23,10 @@ RESPONSE VALUE
 A json having keys:
 ['realtime_start', 'realtime_end', 'observation_start', 'observation_end', 'units', 'output_type', 'file_type', 'order_by', 'sort_order', 'count', 'offset', 'limit', 'observations']
 Thus far, all columns are metadata except for "observations", which I can pull into a pd.DataFrame
+columns from response json:
+- realtime_start (arguably unneeded)
+- realtime_end (arguably unneeded)
+- date	
+- value
+
+Oddity to keep in mind: sometimes index values are null (ex. October 2025); I'll need to copy the last value for those cases. I'll keep it simple and copy the very preceeding month instead of last month with a value.
