@@ -4,7 +4,7 @@ Not Seasonally Adjusted
 
 GET ECONOMIC SERIES
 documentation: https://fred.stlouisfed.org/docs/api/fred/series.html
-API key: '70da3ebf45f3904117b34c5147b93443'
+API key: check elsewhere
 lecn99@hotmail.com
 Persyy198!
 
