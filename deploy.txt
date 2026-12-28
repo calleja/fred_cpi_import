@@ -1,0 +1,66 @@
+To conduct a smoke test by hand, exactly as cron will run it:
+
+   ```bash
+   cd fred_cpi_import && uv run fred-cpi; echo "exit=$?"
+   ``` 
+
+   Expect `exit=0`. Then confirm in MySQL: `SELECT MAX(date) FROM cpi;`.
+
+6. Find the absolute path to `uv` (cron's PATH is minimal):
+
+   ```bash
+   which uv
+   ```
+
+   Typically `/home/lcalleja/.local/bin/uv`. If different, edit the path in
+   `deploy/crontab.example` before installing.
+This is confirmed to be `/home/lcalleja/.local/bin/uv`
+
+## Install the crontab
+
+You can view all scheduled cron jobs using command
+
+>sudo crontab -l
+
+*The last one I found scheduled is:*
+SHELL=/bin/bash
+MAILTO=""
+15 2 * * * cd /home/lcalleja/shopper_composite && /home/lcalleja/.local/bin/uv run shopper-ingest >> /home/lcalleja/shopper_composite/logs/cron.out 2>&1
+
+Your crontab starts empty (`crontab -e` reported "no crontab for lcalleja").
+
+**Option A — interactive (nano):**
+
+```bash
+crontab -e
+```
+
+At the editor prompt, choose `1` (`/bin/nano`). Paste the contents of
+`deploy/crontab.example`, then save and exit: `Ctrl+O`, `Enter`, `Ctrl+X`.
+
+Append a task to crontab:
+(crontab -l; cat deploy/crontab.example) | crontab -
+
+## Verify
+
+```bash
+crontab -l
+systemctl status cron
+```
+
+After the first scheduled run (02:15 local time):
+
+```bash
+tail /home/lcalleja/shopper_composite/logs/cron.out
+grep CRON /var/log/syslog | tail
+# or: journalctl -u cron -n 20
+```
+
+## Editing later
+
+```bash
+crontab -e
+```
+
+Save and exit; cron reloads automatically. Mirror any schedule/command change
+back into `deploy/crontab.example` and commit it.
