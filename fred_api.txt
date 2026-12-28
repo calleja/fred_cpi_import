@@ -1,12 +1,14 @@
 Consumer Price Index for All Urban Consumers: Food at Home in U.S. City Average
 CUUR0000SAF11
 Not Seasonally Adjusted 
+series webpage: https://fred.stlouisfed.org/series/CUUR0000SAF11
 
 GET ECONOMIC SERIES
 documentation: https://fred.stlouisfed.org/docs/api/fred/series.html
 API key: check elsewhere
-lecn99@hotmail.com
-Persyy198!
+l****@hotmail.com
+P****81!
+Login to API portal: https://fredaccount.stlouisfed.org/login/secure/
 
 Endpoint: https://api.stlouisfed.org/fred/series
 

@@ -1,8 +1,35 @@
-Pull trailing 12 months of CPI data (Consumer Price Index for All Urban Consumers: Food at Home in U.S. City Average; series index
-CUUR0000SAF11)
-Not Seasonally Adjusted.
+Pull trailing 12 months of CPI data (Consumer Price Index for All Urban Consumers: Food at Home in U.S. City Average; series index CUUR0000SAF11)
+Index 1982-1984=100
+Not Seasonally Adjusted
+Calculated by the STL Fed: https://fred.stlouisfed.org/series/CUUR0000SAF11
+
+## LOGS
+Logs were set at the 'cron' level. They are stored in the project folder: /lcalleja/fred_cpi_import/logs
+Output should go to /logs/cron.out
+
+## Inflation theory
+The percent growth rate in the price index is what economists call inflation.
+
+adjusted value formula: Nominal dollars/index
+
+This index has a 100 at its base year, hence the forumla above should be multiplied by 100. The "base" in this case, is actually a 3 year range from 1982-1984. The base is actually an average of the 36 monthly values from January 1982 through December 1984. Individual months in the base period sit above or below 100, and the average of the whole window is set to 100. So "100" is a reference level for the three-year window, not a point in time.
+
+To get current dollars:
+You can use the CPI to calculate the current value of a past dollar amount. Multiply the past, or original, dollar amount by the current CPI and divide it by the past CPI (when the original dollar amount was recorded). The formula is:
+
+Dollars in the past x (current CPI)/(historical CPI)
+
+The Consumer Price Index (CPI) is created from a series of interrelated surveys. The CPI requires
+
+    a geographic sample, which is a set of areas where prices will be collected;
+    a survey of consumer expenditures to create and appropriately weight a market basket of goods and services to be priced and to create a sample of outlets in which prices are collected; and
+    samples of prices for commodities, services, and housing.
+
+Index values methodology:
+https://www.bls.gov/opub/hom/cpi/calculation.htm
 
 Parameters:
+(documentation: https://fred.stlouisfed.org/docs/api/fred/series_observations.html)
 api_key: stored in /secrets
 file_type: typically select json
 series_id: hard coded to CUUR0000SAF11
